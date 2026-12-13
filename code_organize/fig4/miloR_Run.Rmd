@@ -44,8 +44,9 @@ library(Seurat)
 
 seurat_obj = readRDS("../../../fig2_related/analy/data/uter_seurat_simp_2025.rds")
 ## do  NSMP vs p53
-#seurat_obj2 = subset(seurat_obj, subset = acc != '15167') #no info ### no actually this is MMR
-seurat_obj2 = seurat_obj
+# revision, Dec 2026: the published Fig 4A-D milo run excluded 15167 (no molecular subtype, MS = NA);
+# with this line the stored milo_mphdc_ann.csv is reproduced exactly
+seurat_obj2 = subset(seurat_obj, subset = acc != '15167')
 seurat_obj2@meta.data$MS2 = seurat_obj2@meta.data$MS
 seurat_obj2@meta.data$MS2[seurat_obj2@meta.data$MS2!= 'p53'] = 'non_p53'
 

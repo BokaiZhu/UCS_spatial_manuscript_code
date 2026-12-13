@@ -77,9 +77,11 @@ seurat_mph <- AddModuleScore(
 # Extract the names of your gene sets
 gene_set_names <- names(gene_sets_filtered)
 
-# Get the names created by AddModuleScore (exclude _CTRL)
-module_cols <- grep("^MoMac_VERSE_", colnames(seurat_mph@meta.data), value = TRUE)
-module_cols <- module_cols[!grepl("CTRL", module_cols)]
+# Get the names created by AddModuleScore: explicit and in order (revision, Dec 2026).
+# The earlier grep("^MoMac_VERSE_") also matched already-renamed columns when this chunk was re-run in one
+# session, which shifted the names onto the wrong scores (published Fig 4G: the cluster_4 panel repeated cluster_13).
+module_cols <- paste0("MoMac_VERSE_", seq_along(gene_sets_filtered))
+stopifnot(all(module_cols %in% colnames(seurat_mph@meta.data)), !any(names(gene_sets_filtered) %in% colnames(seurat_mph@meta.data)))
 
 # Rename
 colnames(seurat_mph@meta.data)[match(module_cols, colnames(seurat_mph@meta.data))] <- gene_set_names
